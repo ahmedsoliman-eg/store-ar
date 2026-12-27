@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملفات جاهزة بالعربي: اشتري بالجنيه وادفع بإنستاباي</title>
+<meta name="description" content="قوالب سيرة ذاتية، شيتات إكسل، برومبتات وأدلة بالعربي. ادفع بإنستاباي بالجنيه من غير كارت دولي، والملفات توصلك على واتساب.">
+<style>
+  :root{
+    --ink:#151515;
+    --muted:#5c5c5c;
+    --line:#e3e3df;
+    --bg:#f6f6f2;
+    --card:#ffffff;
+    --brand:#5b3df5;
+    --brand-dark:#452cd6;
+    --green:#0d7a52;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Arial",sans-serif;
+    line-height:1.8;
+    font-size:17px;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  header.hero{
+    background:#101010;
+    color:#fff;
+    padding:44px 0 38px;
+  }
+  .hero h1{
+    margin:0 0 10px;
+    font-size:clamp(26px,5vw,38px);
+    line-height:1.35;
+    letter-spacing:-.2px;
+  }
+  .hero p{
+    margin:0;
+    color:#d6d6d6;
+    font-size:clamp(15px,2.4vw,18px);
+    max-width:640px;
+  }
+  .hero .chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:#232323;
+    border:1px solid #333;
+    color:#eee;
+    border-radius:999px;
+    padding:5px 13px;
+    font-size:14px;
+  }
+  section{padding:34px 0}
+  h2{font-size:clamp(21px,3.4vw,26px);margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 22px;font-size:16px}
+  .steps{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:50%;
+    background:#101010;color:#fff;font-size:15px;margin-bottom:8px;
+  }
+  .step h3{margin:0 0 4px;font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  .grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card h3{margin:0;font-size:19px;line-height:1.5}
+  .price{
+    white-space:nowrap;
+    background:#f1efff;
+    color:var(--brand-dark);
+    border-radius:10px;
+    padding:3px 10px;
+    font-weight:700;
+    font-size:16px;
+  }
+  .card .desc{color:var(--muted);font-size:15.5px;margin:8px 0 12px}
+  .card .inside-label{font-size:14px;font-weight:700;margin:0 0 4px}
+  .card ul{margin:0 0 16px;padding-inline-start:20px;color:#333;font-size:15px}
+  .card ul li{margin-bottom:2px}
+  .card .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .btn{
+    display:inline-block;
+    text-align:center;
+    text-decoration:none;
+    border-radius:12px;
+    padding:12px 18px;
+    font-weight:700;
+    font-size:16px;
+    border:1px solid transparent;
+  }
+  .btn-pay{background:var(--brand);color:#fff}
+  .btn-pay:hover{background:var(--brand-dark)}
+  .btn-ghost{background:#fff;color:#333;border-color:#d5d5d0;font-weight:600;font-size:14.5px;padding:9px 14px}
+  .btn-wa{background:var(--green);color:#fff}
+  .paybox{
+    background:#fff;
+    border:2px solid #101010;
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .paybox h2{margin-top:0}
+  .wallet{
+    display:flex;flex-direction:column;align-items:stretch;gap:10px;
+    background:#f4f4f0;border:1px dashed #c9c9c2;border-radius:12px;
+    padding:14px 16px;margin:14px 0 16px;
+  }
+  @media(min-width:700px){
+    .wallet{flex-direction:row;align-items:center}
+  }
+  .wallet code{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:16px;direction:ltr;color:#111;
+    background:none;padding:0;flex:1 1 auto;text-align:center;
+    overflow-wrap:anywhere;
+  }
+  @media(min-width:700px){
+    .wallet code{text-align:start;flex:0 0 auto}
+    .wallet .copy-btn{margin-inline-start:auto}
+  }
+  .copy-btn{
+    margin-inline-start:0;
+    background:#101010;color:#fff;border:0;border-radius:9px;
+    padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit;
+  }
+  .note{font-size:14.5px;color:var(--muted);margin:10px 0 0}
+  .alt{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;margin-top:16px;
+  }
+  .alt h2{margin-top:0}
+  .faq{display:grid;gap:12px}
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  }
+  .faq summary{cursor:pointer;font-weight:700;font-size:16px}
+  .faq p{margin:8px 0 0;color:var(--muted);font-size:15px}
+  footer{
+    border-top:1px solid var(--line);
+    padding:26px 0 40px;
+    color:var(--muted);
+    font-size:14.5px;
+  }
+  footer a{color:#333}
+  .copied{background:var(--green)!important}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>ملفات جاهزة بالعربي: اشتري بالجنيه وادفع بإنستاباي</h1>
+    <p>قوالب سيرة ذاتية، شيتات إكسل، برومبتات وأدلة عملية. تدفع من تطبيق بنكك أو محفظتك، من غير كارت دولي، والملفات توصلك على واتساب.</p>
+    <div class="chips">
+      <span class="chip">دفع بإنستاباي</span>
+      <span class="chip">الأسعار بالجنيه</span>
+      <span class="chip">تسليم على واتساب</span>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>بتشتري إزاي؟</h2>
+  <p class="lead">ثلاث خطوات، ومش محتاج كارت دولي ولا حساب PayPal.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="num">1</span>
+      <h3>اختار الملف</h3>
+      <p>اضغط «ادفع بإنستاباي» على المنتج اللي عايزه.</p>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>حوّل المبلغ</h3>
+      <p>من تطبيق بنكك أو محفظتك على عنوان إنستاباي اللي تحت.</p>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>ابعت السكرين شوت</h3>
+      <p>على واتساب، والملف يوصلك في نفس اليوم غالبًا.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>المنتجات</h2>
+  <p class="lead">كل الأسعار بالجنيه المصري، ومحدّثة في ديسمبر 2026. سعر Gumroad بالدولار مذكور في كل منتج للي عنده كارت دولي.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="top">
+        <h3>باكدج قوالب السيرة الذاتية العربية</h3>
+        <span class="price">200 ج.م</span>
+      </div>
+      <p class="desc">٣ قوالب سيرة ذاتية بالعربي بصيغة Word، تعدل عليهم في دقايق. مناسب لحديث التخرج ولللي بيقدم على وظايف حكومية أو شركات خاصة.</p>
+      <p class="inside-label">اللي جواه:</p>
+      <ul>
+        <li>قالب كلاسيك رسمي ومرتب</li>
+        <li>قالب مودرن بتصميم عصري</li>
+        <li>قالب حديث تخرج بيركز على المهارات</li>
+        <li>أقسام جاهزة: بيانات، ملخص، خبرات، تعليم، مهارات، لغات</li>
+        <li>يفتح على Word وGoogle Docs</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">ادفع 200 ج.م بإنستاباي</a>
+        <a class="btn btn-ghost" href="https://soliman575.gumroad.com/l/cv-pack-ar">أو اشتري من Gumroad (4$)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3>حزمة جداول إكسل جاهزة</h3>
+        <span class="price">100 ج.م</span>
+      </div>
+      <p class="desc">٣ ملفات إكسل بالعربي للميزانية والمصاريف والمذاكرة. تفتح الملف وتكتب أرقامك في الخانات الصفراء والحساب يتم لوحده.</p>
+      <p class="inside-label">اللي جواها:</p>
+      <ul>
+        <li>ميزانية شهرية بالنسب ورسم بياني</li>
+        <li>متابعة المصاريف حسب الفئة</li>
+        <li>جدول مذاكرة أسبوعي بنسبة إنجاز</li>
+        <li>تشتغل على إكسل وجوجل شيتس</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">ادفع 100 ج.م بإنستاباي</a>
+        <a class="btn btn-ghost" href="https://soliman575.gumroad.com/l/excel-pack-ar">أو اشتري من Gumroad (2$)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3>مكتبة 100 أمر ChatGPT بالعربي</h3>
+        <span class="price">55 ج.م</span>
+      </div>
+      <p class="desc">١٠٠ أمر جاهز تنسخه وتلصقه في ChatGPT أو أي أداة ذكاء اصطناعي. للشغل والدراسة والكتابة والتسويق.</p>
+      <p class="inside-label">اللي جواها:</p>
+      <ul>
+        <li>١٠ أقسام: إيميلات، وظايف، دراسة، كتابة، فريلانس، إكسل، تسويق</li>
+        <li>قوالب لكتابة أمر أقوى بنفسك</li>
+        <li>ملف PDF من ٨ صفحات</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">ادفع 55 ج.م بإنستاباي</a>
+        <a class="btn btn-ghost" href="https://soliman575.gumroad.com/l/prompts-100-ar">أو اشتري من Gumroad (1$)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3>30 برومبت لوصف المنتجات والبيع</h3>
+        <span class="price">100 ج.م</span>
+      </div>
+      <p class="desc">٣٠ برومبت عربي جاهز لوصف المنتجات وكتابة إعلانات البيع. لأصحاب المتاجر الإلكترونية والمشاريع الصغيرة واللي بيبيع على فيسبوك وواتساب.</p>
+      <p class="inside-label">اللي جواه:</p>
+      <ul>
+        <li>وصف المنتج والعنوان والكلمات المفتاحية</li>
+        <li>محتوى سوشيال ميديا ورسايل واتساب</li>
+        <li>العروض والبيع وإدارة المتجر</li>
+        <li>ملف PDF من ١٠ صفحات</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">ادفع 100 ج.م بإنستاباي</a>
+        <a class="btn btn-ghost" href="https://soliman575.gumroad.com/l/prompts-30-sell-ar">أو اشتري من Gumroad (2$)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3>مخطط المذاكرة والامتحانات</h3>
+        <span class="price">150 ج.م</span>
+      </div>
+      <p class="desc">ملف إكسل عربي لتنظيم المذاكرة والامتحانات. لطالب الثانوي والجامعة وأي حد بيذاكر لشهادة.</p>
+      <p class="inside-label">اللي جواه:</p>
+      <ul>
+        <li>٦ شيتات: جدول الأسبوع، المواد والمنهج، خطة المراجعة</li>
+        <li>عداد أيام الامتحانات وعدد الدروس اليومية</li>
+        <li>سجل مذاكرة يومي وتقييم التركيز</li>
+        <li>صفحة تعليمات بالمصري خطوة بخطوة</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">ادفع 150 ج.م بإنستاباي</a>
+        <a class="btn btn-ghost" href="https://soliman575.gumroad.com/l/study-planner-ar">أو اشتري من Gumroad (3$)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3>متتبع العادات والأهداف اليومية</h3>
+        <span class="price">150 ج.م</span>
+      </div>
+      <p class="desc">ملف إكسل عربي يخليك تشوف التزامك بالعادات بالأرقام. لأي حد عايز يبني روتين، طالب أو موظف أو صاحب مشروع صغير.</p>
+      <p class="inside-label">اللي جواه:</p>
+      <ul>
+        <li>١٢ عادة × ٣١ يوم مع حساب نسبة الالتزام</li>
+        <li>أهداف أسبوعية لـ١٢ أسبوع</li>
+        <li>متابعة أطول سلسلة أيام متصلة</li>
+        <li>مراجعة شهرية و١٤ فكرة عادة جاهزة</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">ادفع 150 ج.م بإنستاباي</a>
+        <a class="btn btn-ghost" href="https://soliman575.gumroad.com/l/habits-tracker-ar">أو اشتري من Gumroad (3$)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3>ابدأ فريلانس: دليل عملي بالعربي</h3>
+        <span class="price">55 ج.م</span>
+      </div>
+      <p class="desc">دليل مختصر لمن يبدأ الفريلانس من الصفر: تختار خدمتك، تجهز ملفك، تختار المنصة، وتكتب عرض يتقبل.</p>
+      <p class="inside-label">اللي جواه:</p>
+      <ul>
+        <li>اختيار الخدمة وتجهيز الملف الشخصي</li>
+        <li>اختيار المنصات وكتابة العرض</li>
+        <li>التسعير والتعامل مع العملاء والمشاكل</li>
+        <li>قائمة خطوات للأسبوع الأول</li>
+        <li>ملف PDF من ٣ صفحات</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">ادفع 55 ج.م بإنستاباي</a>
+        <a class="btn btn-ghost" href="https://soliman575.gumroad.com/l/freelance-start-ar">أو اشتري من Gumroad (1$)</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="paybox">
+    <h2>الدفع بإنستاباي</h2>
+    <p class="lead" style="margin-bottom:0">حوّل مبلغ المنتج على العنوان ده من تطبيق بنكك أو محفظتك، أو اضغط زر الدفع تحت.</p>
+    <div class="wallet">
+      <code id="wallet">ahmeed.soliman@instapay</code>
+      <button class="copy-btn" id="copyBtn" type="button">نسخ العنوان</button>
+    </div>
+    <a class="btn btn-pay" href="https://ipn.eg/S/ahmeed.soliman/instapay/8ubfyv">افتح لينك الدفع في إنستاباي</a>
+    <p class="note">لو الزر ما فتحش عندك، انسخ العنوان اللي فوق وابعت المبلغ من تطبيق البنك بنفسك.</p>
+  </div>
+
+  <div class="alt">
+    <h2>بعد ما تحوّل: خطوة واحدة</h2>
+    <p class="lead">ابعت سكرين شوت التحويل على واتساب، واكتب اسم المنتج اللي اشتريته. الملف يوصلك على نفس المحادثة.</p>
+    <a class="btn btn-wa" href="https://wa.me/201283801085">ابعت السكرين شوت على واتساب: 01283801085</a>
+    <p class="note">الملفات بتتبعت يدوي، فممكن تستغرق شوية وقت لحد ما توصلك. لو استلمتش رد في نفس اليوم، ابعت تاني على نفس الرقم.</p>
+  </div>
+
+  <div class="alt">
+    <h2>معاك كارت دولي؟</h2>
+    <p class="lead">تقدر تشتري نفس الملفات من متجر Gumroad بالدولار، والتسليم فوري بعد الدفع.</p>
+    <a class="btn btn-ghost" href="https://soliman575.gumroad.com/">افتح المتجر على Gumroad</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>أسئلة متكررة</h2>
+  <div class="faq">
+    <details>
+      <summary>الملفات بتوصل إمتى؟</summary>
+      <p>بعد ما تبعت سكرين شوت التحويل على واتساب، الملف بيتبعت لك في نفس اليوم غالبًا. الدفع والتسليم يدوي، مفيش تحميل تلقائي.</p>
+    </details>
+    <details>
+      <summary>أنا مش عندي كارت دولي، أقدر أشتري؟</summary>
+      <p>أيوة. الدفع بإنستاباي من تطبيق بنكك أو محفظتك بالجنيه، ومحتاج بس إنستاباي مفعّل.</p>
+    </details>
+    <details>
+      <summary>الملفات نوعها إيه؟</summary>
+      <p>حسب المنتج: Word للقوالب، Excel/Google Sheets للشيتات، وPDF للبرومبتات والأدلة. النوع مكتوب في وصف كل منتج.</p>
+    </details>
+    <details>
+      <summary>لو الملف مش فتح معايا؟</summary>
+      <p>ابعت على واتساب وقول المشكلة، ونجرب نبعت نسخة تانية أو صيغة تانية.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>ملفات جاهزة بالعربي. الدفع بإنستاباي على <span dir="ltr">ahmeed.soliman@instapay</span>، وواتساب <span dir="ltr">01283801085</span>.</p>
+    <p>المنتجات رقمية وبتتسلم على واتساب بعد تأكيد التحويل. مفيش استرجاع بعد إرسال الملف.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('copyBtn');
+    var txt = document.getElementById('wallet').textContent.trim();
+    function fallback(){
+      var r = document.createRange();
+      r.selectNodeContents(document.getElementById('wallet'));
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      try { document.execCommand('copy'); } catch(e) {}
+    }
+    btn.addEventListener('click', function(){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){
+          btn.textContent = 'اتنسخ ✓'; btn.classList.add('copied');
+          setTimeout(function(){ btn.textContent='نسخ العنوان'; btn.classList.remove('copied'); }, 2000);
+        }, function(){ fallback(); });
+      } else { fallback(); }
+    });
+  })();
+</script>
+</body>
+</html>
